@@ -1,0 +1,184 @@
+{
+ "title": "The human brain in 10 seconds",
+ "theme": "tech",
+ "format": {
+  "width": 1080,
+  "height": 1920,
+  "fps": 30
+ },
+ "captions": "heavy",
+ "captionPlacement": "fixed",
+ "lead": 0,
+ "voice": {
+  "provider": "kokoro",
+  "voice": "af_maple",
+  "speed": 1.05
+ },
+ "sections": [
+  {
+   "id": "power",
+   "title": "A brain on 20 watts, less than a light bulb",
+   "shots": [
+    "watts",
+    "bulb"
+   ],
+   "job": "hook"
+  },
+  {
+   "id": "wiring",
+   "title": "86 billion neurons, wired to thousands each",
+   "shots": [
+    "neurons",
+    "wired"
+   ],
+   "job": "proof"
+  },
+  {
+   "id": "payoff",
+   "title": "The most complex thing we know",
+   "shots": [
+    "payoff"
+   ],
+   "job": "payoff"
+  }
+ ],
+ "shots": [
+  {
+   "id": "watts",
+   "narration": "Your brain runs on just 20 watts.",
+   "emphasis": {
+    "brain": 1,
+    "20": 2
+   },
+   "candidates": [
+    {
+     "background": {
+      "piece": "d3/big-number",
+      "props": {
+       "title": "Your brain runs on",
+       "value": "20",
+       "unit": "Power draw",
+       "label": "Watts",
+       "note": false,
+       "index": ""
+      }
+     },
+     "status": "usable"
+    }
+   ]
+  },
+  {
+   "id": "bulb",
+   "narration": "Less than a light bulb.",
+   "emphasis": {
+    "bulb": 2
+   },
+   "transition": {
+    "name": "card_punch",
+    "seconds": 0.3
+   },
+   "candidates": [
+    {
+     "background": {
+      "piece": "overlays/sketch-lightbulb",
+      "props": {
+       "word": "DIMMER",
+       "kicker": "LESS THAN A LIGHT BULB",
+       "caption": "20 W",
+       "cutaway": true,
+       "labels": []
+      }
+     },
+     "status": "usable"
+    }
+   ]
+  },
+  {
+   "id": "neurons",
+   "narration": "Yet it holds 86 billion neurons,",
+   "emphasis": {
+    "86": 2,
+    "neurons": 1
+   },
+   "candidates": [
+    {
+     "background": {
+      "piece": "d3/big-number",
+      "props": {
+       "title": "Inside one skull",
+       "value": "86B",
+       "unit": "Brain cells",
+       "label": "Neurons",
+       "note": false,
+       "index": ""
+      }
+     },
+     "status": "usable"
+    }
+   ],
+   "transition": {
+    "name": "strip_wipe",
+    "seconds": 0.3
+   }
+  },
+  {
+   "id": "wired",
+   "narration": "each wired to thousands of others.",
+   "emphasis": {
+    "thousands": 2
+   },
+   "candidates": [
+    {
+     "background": {
+      "piece": "overlays/node-map",
+      "props": {
+       "word": "WIRED",
+       "kicker": "ONE NEURON, THOUSANDS OF LINKS",
+       "center": "NEURON",
+       "nodes": [
+        "LINK",
+        "LINK",
+        "LINK",
+        "LINK"
+       ],
+       "labels": []
+      }
+     },
+     "status": "usable"
+    }
+   ],
+   "transition": {
+    "name": "flash_cut",
+    "seconds": 0.3
+   }
+  },
+  {
+   "id": "payoff",
+   "narration": "The most complex thing we know.",
+   "emphasis": {
+    "complex": 2
+   },
+   "candidates": [
+    {
+     "background": {
+      "piece": "text/statement",
+      "props": {
+       "statement": "The most complex thing we know",
+       "emphasis": [
+        "COMPLEX"
+       ],
+       "tag": "THE HUMAN BRAIN",
+       "labels": [],
+       "foot": ""
+      }
+     },
+     "status": "usable"
+    }
+   ],
+   "transition": {
+    "name": "zoom_through",
+    "seconds": 0.3
+   }
+  }
+ ]
+}
