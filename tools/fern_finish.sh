@@ -4,7 +4,7 @@
 #
 # Usage:
 #   tools/fern_finish.sh <input.mp4|image|folder> [world] [strength] [output]
-#     world:    cold (default) | amber | night | neutral | sepia
+#     world:    cold (default) | amber | night | neutral | sepia   (neutral = no tint, no desaturation)
 #     strength: light | medium (default) | strong
 #   A folder input processes every .mp4/.mov/.png/.jpg inside it into <folder>/_fern/.
 #
@@ -32,7 +32,7 @@ case "$WORLD" in
   amber)   BAL="rs=0.10:gs=0.01:bs=-0.06:rm=0.08:gm=-0.01:bm=-0.07:rh=0.04:gh=0.01:bh=-0.04" ;;
   night)   BAL="rs=-0.06:gs=0.02:bs=0.05:rm=-0.04:gm=0.02:bm=0.03:rh=-0.01:gh=0.01:bh=0.01" ;;
   sepia)   BAL="rs=0.06:gs=0.03:bs=-0.05:rm=0.05:gm=0.02:bm=-0.05:rh=0.04:gh=0.02:bh=-0.03"; SAT=$(awk "BEGIN{print $SAT*0.6}") ;;
-  neutral) BAL="rs=0:gs=0:bs=0" ;;
+  neutral) BAL="rs=0:gs=0:bs=0"; SAT=1.0 ;;  # keeps the hot red accent at full strength
   *) echo "world must be cold|amber|night|neutral|sepia" >&2; exit 1 ;;
 esac
 
@@ -51,6 +51,7 @@ format=yuv420p"
 
 process_one() {
   local src="$1" dst="$2"
+  case "$(basename "$src")" in *_fern.*) echo "skip (already finished): $src"; return ;; esac
   local ext="${src##*.}"; ext="${ext,,}"
   case "$ext" in
     png|jpg|jpeg|webp)
