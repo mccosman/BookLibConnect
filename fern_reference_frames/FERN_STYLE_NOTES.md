@@ -21,7 +21,7 @@
 8. Camera: low angles, wide lenses, over-the-shoulder, extreme close-ups of objects.
 
 ## The Fern look (from the reference frames in this folder)
-- People: pale grey-white matte porcelain skin, one uniform tone, sculpted clumped hair, very simple faces.
+- People: bright white matte porcelain skin, one uniform tone, natural COLORED hair (brown, red, black, blond), very simple faces.
 - Light: motivated practicals only; teal/cyan air with warm orange lamps; bright rim light on every figure; soft bloom.
 - Haze in almost every shot (fog, smoke, dust); light glows through it.
 - One color world per shot (all teal, all amber, or B&W with one red).
