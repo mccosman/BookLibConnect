@@ -1,0 +1,4 @@
+BASE: format=gbrp,split[a][b];[b]curves=all='0/0 0.55/0 1/1',gblur=sigma=40[g];[a][g]blend=all_mode=screen:all_opacity=0.40
+TEAL: colorchannelmixer=rr=0.32:rg=0.28:rb=0.08:gr=0.05:gg=0.95:gb=0.12:br=0.05:bg=0.30:bb=0.90,eq=saturation=1.35
+AMBER: colorchannelmixer=rr=1.00:rg=0.22:rb=0.00:gr=0.15:gg=0.72:gb=0.05:br=0.05:bg=0.15:bb=0.38,eq=saturation=1.2
+TAIL: curves=all='0/0.05 0.5/0.50 1/0.96',rgbashift=rh=-2:bh=2:edge=smear,vignette=angle=PI/3.6,format=rgb24

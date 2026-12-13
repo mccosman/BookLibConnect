@@ -30,3 +30,13 @@
 
 ## Fern grade (v6, applied after generation)
 AI images come out too crisp and saturated. Fern's finish is softer: milky lifted blacks, ~30% less saturation, slight cool cyan cast, big soft glow from every light, a touch of softness. The exact ffmpeg filter is in tools/fern_grade_filter.txt (always work in RGB / format=gbrp, or the blend turns purple).
+
+## From the Jewel Thieves screen recording (v7, Dec 13 2026) — frames in jewel_thieves_video/
+1. Soak each shot in ONE strong color, skin included: teal, amber, red-on-black, even CCTV tinted purple. Not muted; drenched.
+2. Heavy dark vignette on every frame.
+3. More objects than people: hammer, ring bag, phone, suitcase wheels, photo frame, fingerprint tape, extreme close-ups with blurry backgrounds.
+4. Lens feel: motion blur on fast moves, slight color fringe at the edges, soft focus falloff.
+5. Fast cutting in openings: a new shot every 0.5–1 s.
+6. Real footage is tinted to match the 3D world.
+7. Recurring motif: figures glowing pure red on black.
+Filters: tools/fern_grade_v7_filters.txt (BASE + TEAL or AMBER + TAIL).
