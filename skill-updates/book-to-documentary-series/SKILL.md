@@ -1,9 +1,11 @@
 ---
 name: "book-to-documentary-series"
-description: "Marcos's Sacred, Secular & Society book-to-documentary YouTube show system: series/episode workflow, blind-spot method, audio-first production, house look, locked styles, Vintage Dossier assembly, and the full upload package."
+description: "Marcos's Sacred, Secular & Society book-to-documentary YouTube show system: series/episode workflow, blind-spot method, audio-first production, house look, locked styles (incl. STYLE 5 FERN: say \"make N Fern clips\"), Vintage Dossier assembly, and the full upload package."
 ---
 
 # Book-to-Documentary Series (Marcos's show system)
+
+> **FERN TRIGGER:** when Marcos says "Fern," "Fern style," or "make N Fern clips," open `references/fern/FERN_PLAYBOOK.md` FIRST and follow its section 1 step by step. Look at `references/fern/frames/` before writing prompts. Finish every still with `scripts/fern_clip.sh`. Red-on-black is his favorite ("Red is FIRE").
 
 Marcos turns serious books into narrated YouTube documentaries. He is never on camera. Each book is a **series**, and each chapter is an **episode**. (Always say "series," never "season.") The style is the BLK SHEEP cumulative case: stack the evidence, connect what nobody connects, then reframe.
 
@@ -75,16 +77,20 @@ Overhead hand-cut paper collage on cream grid paper: halftone engraving hero cut
 - **Video (original):** "Continuity lock: keep the exact same cream grid paper, the same halftone brass compass cutout, the same torn map scrap, the same red arrow, red thread and red "ARCHIVE" stamp, the same "FIELD NOTES" header, rigid paper physics with small stop-motion settles, print grain and soft layered shadows, only one hot red accent. SHOT 1 (0-3s) overhead wide static: the cream grid paper is nearly empty, then the torn "FIELD NOTES" newsprint header drops in from the top and settles with a slight paper bounce. SHOT 2 (3-7s) slow overhead push-in: the halftone brass compass cutout slides into the center and pins down, then the torn map scrap slides in from the right and settles. SHOT 3 (7-10s) overhead medium static: the red thread draws itself from the compass to the map and the red "ARCHIVE" stamp presses down with a small shake, ending on the finished arrangement. Audio: silence, no generated speech. Nothing moves except the paper layers, the red arrow and the red thread; no hands, no people."
 - **QC:** check header/stamp spelling on the last frame; regenerate or cover with a Paper Press label.
 
-### STYLE 5 — FERN (Jewel Thieves look) · Image Type **3D** · references `fern_reference_frames/` (Dec 13 2026, Marcos approved)
-Fern's real 3D look, studied from 29 frames of fern's "The Hunt for America's Smartest Killer" and "The Jewel Thieves Who Outsmarted the World." Approved on S1E8 (Myth Lecture, Evidence Skull, Dawn Raid). Full notes: `fern_reference_frames/FERN_STYLE_NOTES.md`.
-- **Style block (start of image prompt, exact):** "Stylized 3D CG animation still, real-time render, realistic adult proportions, not cartoon, not Pixar. Every person's skin is bright chalk-white like unpainted white plaster or a white porcelain mannequin, matte, no skin color, no pores, no blush, very simple smooth faces; their hair is natural and colored, which stands out strongly against the white skin. Soft mid-key cinematic lighting: light only from sources in the scene, cool teal air with warm orange practical light, bright rim light on every figure, soft haze and bloom, shallow depth of field: "
-- **Closer (exact):** " 16:9. No text, no logos, no watermarks."
-- **Scene line:** name each person's hair color and clothes; one warm practical (lamp, fire, neon) plus one cool source (window, glass case, dawn mist); faces simple, often turned away or over the shoulder.
-- **Lighting rules (never skip):** practicals only; teal + orange split; rim light on every figure; haze in almost every shot; mid-key, never crushed black; one color mood per shot (or B&W with one red); shallow focus on the hero object or face; low angles, over-the-shoulder, object close-ups.
-- **Faces:** almost blank. No eyelashes, makeup or glamour, and no cartoon dot eyes. When in doubt, turn the face away.
-- **Hair is always colored** (brown, red, black, blond). Grey or white hair reads as a mannequin, so never use it unless the person is old.
-- **After generation:** run the Fern grade (`tools/fern_grade_filter.txt`): milky lifted blacks, about 30% less saturation, cool cast, soft glow. AI images come out too crisp without it.
-- **Fix:** too real or fleshy skin → repeat "bright chalk-white skin"; too dark → "soft mid-key"; cartoon face → "realistic adult proportions, face turned away".
+### STYLE 5 — FERN (Jewel Thieves look) · Image Type **3D** · Marcos approved Dec 13 2026
+**The whole recipe is in `references/fern/FERN_PLAYBOOK.md`. Read it every time.** It holds:
+- the "make N Fern clips" workflow
+- the exact style block
+- the RED-on-black template
+- the approved E8 examples
+- VideoExpress buttons and video prompt
+- the color settings
+- the never list and the approval log
+
+The 71 reference frames are in `references/fern/frames/`, and the clip maker is `scripts/fern_clip.sh`.
+- **In one line:** chalk-white porcelain skin + COLORED hair; light only from sources in the scene; rim light; haze; each shot soaked in ONE color (teal / amber / RED on black); heavy vignette; object close-ups; faces turned away.
+- **Clip maker:** `scripts/fern_clip.sh <still> <out.mp4> <teal|amber|red|neutral> <push|drift|glide|still> 9`
+- **Replaces** the older Fern Finish grain/bloom pass for STYLE 5 clips. Keep that pass only for Styles 1–3.
 
 ### Scene layout in every pack (v48)
 `## Scene NN: <name>` → "Plays at about M:SS, under: <line>" → **STYLE** + **REFERENCE** + headline → **1. Set the buttons:** Image Type <real one> · Length · (route B note) → **2. IMAGE box** (locked block + scene) → **3.** pick the better picture → **4. VIDEO box** (locked template) → **5.** preview, render, save `S#E#_NN_VX.mp4` → **If it comes out wrong:** one fix. Put the common buttons and the reference routes once at the top of the pack.
