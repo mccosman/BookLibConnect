@@ -12,12 +12,12 @@ Clip maker: `scripts/fern_clip.sh`.
    - About 40% people (porcelain figures, usually from behind or over the shoulder)
    - About 40% object close-ups (the weapon, the artifact, the document, the hands)
    - About 20% places or the RED glow shot (figures glowing red on black)
-2. **Write one image prompt per beat:** STYLE BLOCK + scene line + CLOSER (section 3). Give each beat a COLOR: teal, amber or red.
+2. **Write one image prompt per beat:** STYLE BLOCK + scene line + CLOSER (section 3). Give each beat a COLOR: teal, amber, red, blue or purple. **Mix them across a batch; never one color for all.** In 5 clips, use about 3–4 different colors. Red, blue and purple are accents for some clips, not every clip.
 3. **Make the stills:**
    - **Figma image tool** (Claude makes them in chat; uses Figma AI credits).
    - **VideoExpress** (Marcos makes them): give the IMAGE prompt plus the VIDEO prompt (section 4).
 4. **Pull the full-size image.** In a cloud session, figma.com downloads are blocked. Use get_screenshot with maxDimension 1536 and the base64 option, then copy the saved PNG from tool-results.
-5. **Finish each still into a clip:** `scripts/fern_clip.sh <still.png> <S#E#_FERNnn_Name.mp4> <teal|amber|red|neutral> <push|drift|glide|still> 9`
+5. **Finish each still into a clip:** `scripts/fern_clip.sh <still.png> <S#E#_FERNnn_Name.mp4> <teal|amber|red|blue|purple|neutral> <push|drift|glide|still> 9`
 6. **Deliver:**
    - each clip as its own MP4
    - one preview reel first (all clips back to back, 1280 px)
@@ -45,7 +45,10 @@ Marcos judges by eye. If he rejects a shot, log why in section 7.
   - **TEAL:** streets, labs, night, institutions, dawn.
   - **AMBER:** home, lamplight, wood rooms, gold, the past.
   - **RED on black:** the signature. Figures glowing pure red against black for danger, violence, the "who are they" reveal. Marcos: "Red is FIRE."
+  - **BLUE:** deep night blue for cold, lonely, moonlit and night-raid shots.
+  - **PURPLE:** violet for mystery, dreams, ritual, the uncanny, and tinted CCTV or archival footage.
   - Black-and-white with one red accent also works.
+  - **Mix rule (Marcos, Dec 13 2026):** "put it all in for some clips, not all of them." Rotate the colors through a batch.
 - Warm lamps and fire stay warm inside teal shots.
 
 **Camera and lens**
@@ -88,6 +91,8 @@ Marcos judges by eye. If he rejects a shot, log why in section 7.
 - **BASE:** glow from the highlights (blur 40, screen 40%).
 - **SOAK:**
   - teal: red channel cut, green and blue kept, saturation 1.35
+  - blue: red and green cut, blue kept
+  - purple: green cut, red and blue kept
   - amber: blue cut
   - red: green and blue cut
 - **KEEPWARM:** the original highlights are screened back at 60% so lamps and fire stay warm. Off for red.

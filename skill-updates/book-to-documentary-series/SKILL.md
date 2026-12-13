@@ -88,8 +88,8 @@ Overhead hand-cut paper collage on cream grid paper: halftone engraving hero cut
 - the never list and the approval log
 
 The 71 reference frames are in `references/fern/frames/`, and the clip maker is `scripts/fern_clip.sh`.
-- **In one line:** chalk-white porcelain skin + COLORED hair; light only from sources in the scene; rim light; haze; each shot soaked in ONE color (teal / amber / RED on black); heavy vignette; object close-ups; faces turned away.
-- **Clip maker:** `scripts/fern_clip.sh <still> <out.mp4> <teal|amber|red|neutral> <push|drift|glide|still> 9`
+- **In one line:** chalk-white porcelain skin + COLORED hair; light only from sources in the scene; rim light; haze; each shot soaked in ONE color (teal / amber / blue / purple / RED on black, mixed across a batch); heavy vignette; object close-ups; faces turned away.
+- **Clip maker:** `scripts/fern_clip.sh <still> <out.mp4> <teal|amber|red|blue|purple|neutral> <push|drift|glide|still> 9`
 - **Replaces** the older Fern Finish grain/bloom pass for STYLE 5 clips. Keep that pass only for Styles 1–3.
 
 ### Scene layout in every pack (v48)

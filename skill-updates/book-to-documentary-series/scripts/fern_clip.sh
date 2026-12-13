@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Fern Clip: turn one Fern-style still into a finished 9 s Fern clip (grade + camera move + flicker).
 # Usage: fern_clip.sh <still.png> <out.mp4> [color] [move] [seconds]
-#   color: teal (default) | amber | red | neutral
+#   color: teal (default) | amber | red | blue | purple | neutral
 #   move:  push (default) | drift | glide | still
 #   seconds: default 9
 set -euo pipefail
@@ -13,9 +13,11 @@ TAIL="curves=all='0/0.05 0.5/0.50 1/0.96',rgbashift=rh=-2:bh=2:edge=smear,vignet
 case "$COLOR" in
   teal)    SOAK="colorchannelmixer=rr=0.32:rg=0.28:rb=0.08:gr=0.05:gg=0.95:gb=0.12:br=0.05:bg=0.30:bb=0.90,eq=saturation=1.35" ;;
   amber)   SOAK="colorchannelmixer=rr=1.00:rg=0.22:rb=0.00:gr=0.15:gg=0.72:gb=0.05:br=0.05:bg=0.15:bb=0.38,eq=saturation=1.2" ;;
+  blue)    SOAK="colorchannelmixer=rr=0.30:rg=0.15:rb=0.10:gr=0.05:gg=0.55:gb=0.25:br=0.10:bg=0.30:bb=1.05,eq=saturation=1.3" ;;
+  purple)  SOAK="colorchannelmixer=rr=0.75:rg=0.10:rb=0.20:gr=0.05:gg=0.40:gb=0.15:br=0.20:bg=0.15:bb=0.95,eq=saturation=1.3" ;;
   red)     SOAK="colorchannelmixer=rr=1.10:rg=0.30:rb=0.10:gr=0.05:gg=0.15:gb=0.05:br=0.05:bg=0.10:bb=0.15" ;;
   neutral) SOAK="eq=saturation=0.85" ;;
-  *) echo "color: teal|amber|red|neutral" >&2; exit 1 ;;
+  *) echo "color: teal|amber|red|blue|purple|neutral" >&2; exit 1 ;;
 esac
 case "$MOVE" in
   push)  ZP="z='1.02+0.13*on/$D':x='(iw-iw/zoom)*0.5':y='(ih-ih/zoom)*0.45'" ;;
