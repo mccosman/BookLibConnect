@@ -1,0 +1,1 @@
+format=gbrp,split[a][b];[b]curves=all='0/0 0.55/0 1/1',gblur=sigma=40[g];[a][g]blend=all_mode=screen:all_opacity=0.45,split[c][d];[d]gblur=sigma=60,hue=s=0.3[f];[c][f]blend=all_mode=screen:all_opacity=0.18,curves=all='0/0.10 0.5/0.52 1/0.94',eq=saturation=0.70:contrast=0.92,gblur=sigma=0.8,colorbalance=rs=-0.04:gs=0.01:bs=0.05:rm=-0.02:bm=0.02,format=rgb24

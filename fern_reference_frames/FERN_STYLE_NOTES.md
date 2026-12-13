@@ -27,3 +27,6 @@
 - One color world per shot (all teal, all amber, or B&W with one red).
 - Not always dark: mid-key and soft; never crushed black.
 - Camera: low angles, wide lenses, extreme object close-ups, shallow focus.
+
+## Fern grade (v6, applied after generation)
+AI images come out too crisp and saturated. Fern's finish is softer: milky lifted blacks, ~30% less saturation, slight cool cyan cast, big soft glow from every light, a touch of softness. The exact ffmpeg filter is in tools/fern_grade_filter.txt (always work in RGB / format=gbrp, or the blend turns purple).
