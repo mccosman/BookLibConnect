@@ -1,9 +1,11 @@
 ---
 name: "book-to-documentary-series"
-description: "Marcos's Sacred, Secular & Society book-to-documentary YouTube show system: series/episode workflow, blind-spot method, audio-first production, house look, locked styles (incl. STYLE 5 FERN: say \"make N Fern clips\"), Vintage Dossier assembly, and the full upload package."
+description: "Marcos's Sacred, Secular & Society book-to-documentary YouTube show system: series/episode workflow, blind-spot method, audio-first production, house look, locked styles (incl. STYLE 5 FERN clips and STYLE 6 FERN 3D / ATRIUM Blender scenes), Vintage Dossier assembly, and the full upload package."
 ---
 
 # Book-to-Documentary Series (Marcos's show system)
+
+> **FERN 3D / ATRIUM TRIGGER (STYLE 6):** when Marcos says "Fern 3D," "Atrium," "Blender scenes," "the poly scenes," or gives a script for the 3D scenes, open `references/fern-3d/FERN_3D_PLAYBOOK.md` FIRST. Then run `scripts/fern_scene_plan.py` on the script (5–6 scenes under 10 min, 8–10 for 10–15 min) and `scripts/fern_estimate.py` (time, cost, and which Claude model per step). Show both before building. Build with the tutorial's 5 steps: real assets, a real character model, Mixamo motion, the critic agent (`references/fern-3d/CRITIC_AGENT.md`), then the camera look. Use `references/fern-3d/TOOL_REGISTRY.md` for the cheapest-best tools, and update it whenever Marcos adds a tool. Never faced 3D for living people (fern's own rule). Never deliver placeholder or mannequin renders as Fern 3D.
 
 > **FERN TRIGGER:** when Marcos says "Fern," "Fern style," or "make N Fern clips," open `references/fern/FERN_PLAYBOOK.md` FIRST and follow its section 1 step by step. Look at `references/fern/frames/` before writing prompts. Finish every still with `scripts/fern_clip.sh`. Red-on-black is his favorite ("Red is FIRE").
 
@@ -91,6 +93,19 @@ The 71 reference frames are in `references/fern/frames/`, and the clip maker is 
 - **In one line:** chalk-white porcelain skin + COLORED hair; light only from sources in the scene; rim light; haze; each shot soaked in ONE color (teal / amber / blue / purple / RED on black, mixed across a batch); heavy vignette; object close-ups; faces turned away.
 - **Clip maker:** `scripts/fern_clip.sh <still> <out.mp4> <teal|amber|red|blue|purple|neutral> <push|drift|glide|still> 9`
 - **Replaces** the older Fern Finish grain/bloom pass for STYLE 5 clips. Keep that pass only for Styles 1–3.
+
+### STYLE 6 — FERN 3D / ATRIUM (hand-built Blender scenes) · Marcos requested Dec 15 2026
+Real faced 3D humans in near-photoreal sets, built in Blender by Claude with code. These are the scenes fern and Atrium use for their big moments. **The full recipe is `references/fern-3d/FERN_3D_PLAYBOOK.md`.**
+- **Count:** 5–6 scenes under 10 min, 8–10 for 10–15 min, placed on the most climactic beats (`scripts/fern_scene_plan.py`).
+- **The 5 steps:**
+  1. real assets at real scale, with one test frame per shot before any full render
+  2. a properly built character model, with close-ups fixed one at a time
+  3. Mixamo mocap, never AI-invented body motion
+  4. a critic agent that checks every frame and gives PASS/FAIL
+  5. the real-camera look: 24 fps, follow focus, haze, grain, motion blur, real handheld shake, graded with code
+- **Models:** Opus for beats and debugging, Sonnet for scripts and the critic, Haiku for renders, files and logs. Say the exact "/model" switch each time.
+- **Living people never get a 3D face.** fern itself uses faceless mannequins for living people in "Kids Who Hacked the CIA."
+- **References:** frames from fern Dark Web King, fern Kids Who Hacked the CIA, Atrium Alcatraz and the tutorial are in `references/fern-3d/frames/`; transcripts are in `references/fern-3d/transcripts/`.
 
 ### Scene layout in every pack (v48)
 `## Scene NN: <name>` → "Plays at about M:SS, under: <line>" → **STYLE** + **REFERENCE** + headline → **1. Set the buttons:** Image Type <real one> · Length · (route B note) → **2. IMAGE box** (locked block + scene) → **3.** pick the better picture → **4. VIDEO box** (locked template) → **5.** preview, render, save `S#E#_NN_VX.mp4` → **If it comes out wrong:** one fix. Put the common buttons and the reference routes once at the top of the pack.

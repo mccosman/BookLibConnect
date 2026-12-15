@@ -7,7 +7,8 @@ Sources studied (Dec 15 2026):
 - fern, "The Hunt for the First Dark Web King" (full 24:38 file Marcos uploaded; it was named "Atrium_ Escape From Alcatraz.mp4" but it is the fern Silk Road episode). Frames: `frames/dwk_*.jpg`.
 - Atrium, "The Genius Escape of Alcatraz Prison" (8 screenshots). Frames: `frames/alcatraz_*.jpg`.
 - fern Jewel Thieves + Unabomber frames (see `../fern/`).
-- **Pending:** the Blender tutorial youtu.be/3uCHOa_ngaw. YouTube can't be opened from the cloud session, so Marcos needs to upload the video file. When it arrives, study it and add its exact workflow and tools to section 4 and TOOL_REGISTRY.md. Mark what came from it with "(tutorial)".
+- The Blender tutorial (youtu.be/3uCHOa_ngaw) was uploaded and studied; it's section 4. Transcript in `transcripts/`.
+- fern, "The Kids Who Hacked the CIA" (full 23:44 file plus transcript). Frames: `frames/cia_*.jpg`. Source of the living-people faceless rule.
 
 Proof it's hand-made: in Dark Web King, fern's art director says "our videos are animated by humans... I art directed this video and I made all the 3D scenes," with Blender on screen. The 3D is built by people in Blender (some studios use Unreal). The AI image tools are only for references and textures.
 
@@ -83,28 +84,95 @@ The Dossier and Paper Press already cover that half. Add the color-per-character
 - The sponsor read comes about 4–5 min in, after the hook is set.
 - The middle cross-cuts between characters with the same calm, wry voice ("The funny thing is...").
 - The ending lists each person's fate with exact numbers and dates, then one last ironic twist (a pardon, a fresh theft).
+- **From "Kids Who Hacked the CIA":**
+  - The cold open can be a **dramatized scene with dialogue** (the prank call to the CIA director), then the reveal line: "If John Brennan hadn't been John Brennan, this might have looked like an ordinary prank call."
+  - Then **"And this is their story."** and the title.
+  - **Named chapters** ("Chapter 1: D3f4ult," "Chapter 2: Cracka") for each person's thread.
+  - Real interview and podcast audio is cut in, credited ("This is from the podcast Darknet Diaries").
+  - fern says when a source didn't answer ("We tried asking the university... They did not answer").
+  - It ends by bringing the story to today, with a one-line sting: "Maybe they're even surveilling us."
 - These map onto our blueprint: cold open → hook → parts → twist about 60–75% in → fates. Keep the SSS rules: both sides squirm, sourced quotes, no AI faces of living people.
 
-## 4. The workflow (Blender)
+## 4. The workflow: Claude builds real 3D in Blender with code (from the tutorial, Dec 15 2026)
 
-**Every step says which Claude model to run (section 6).**
+The tutorial ("Claude + Blender Now Makes Ultra-Realistic 3D Films (Full Workflow)", 11:28, School by Luma) is in `transcripts/claude_blender_tutorial.txt`, with frames in `frames/tutorial_*.jpg`. It shows Claude driving Blender entirely through Python scripts, with no clicking. Five steps, plus our planning:
 
-1. **Plan** (Opus): run `fern_scene_plan.py`, confirm the 5–6 or 8–10 beats with Marcos, and write a one-line shot for each (who, where, action, camera, color).
-2. **Cast** (Sonnet): one recurring character sheet per person (age, build, hair, outfit, signature prop). Never a living person's real face (show rule); long-dead historical figures may be faced.
-3. **Build characters.** Pick by cost from TOOL_REGISTRY.md:
-   - **Free path:** MPFB2 (MakeHuman for Blender, CC0 base humans) for body and face shape, then texture and hair. Or Daz Studio free Genesis figures brought into Blender with the Diffeomorphic add-on.
-   - **Face-from-photo path:** generate a reference face (Figma AI / VideoExpress / ChatGPT), then build the head from it with a photo-to-head tool (KeenTools FaceBuilder, Character Creator Headshot), or project the face texture onto the base head's UVs in Blender.
-   - **Fast path for props and side characters:** image-to-3D (Meshy, Tripo, Hunyuan3D, Rodin) from a reference image.
-4. **Rig and animate:** Mixamo (free auto-rig plus a big motion library) for walks, runs, kneels and typing. Rokoko Video (free tier) turns a phone video of Marcos acting a beat into mocap. Hand-key close-ups.
-5. **Sets:** Poly Haven (CC0 HDRIs, textures, models), ambientCG (CC0 materials), BlenderKit (free tier), Fab/Megascans (check the current free tier), Sketchfab (CC0/CC-BY only, credit them).
-6. **Light like fern** (`scripts/blender/fern_poly_scene.py` sets this up and imports the character):
-   - one warm practical light, one cool fill, a strong rim light, and volume fog
-   - a 35 mm lens, f/1.8 focus, a low camera and a slow push
-7. **Render:** Eevee on Marcos's Mac GPU (about 1–3 s per frame) for most shots; Cycles for close-ups.
-   - The cloud session has no GPU: Cycles CPU is about 36 s per frame at half size, so render on the Mac.
-   - **Never deliver placeholder-figure renders.** The script's built-in figure is for rig testing only.
-8. **Finish:** `scripts/fern_clip.sh` for the color soak, vignette and fringe; Atrium shots get a softer edge blur. Then into the Vintage Dossier at the planned timestamps.
-9. **Deliver:** MP4s plus a reel plus a side-by-side against fern/Atrium frames. Log approvals in section 8.
+**0. Plan** (Opus):
+- Run `scripts/fern_scene_plan.py` and confirm the 5–6 or 8–10 beats with Marcos.
+- Give each shot one line: who, where, the action, the camera, the color.
+
+**1. The scene: use the real thing** (Sonnet writes, Opus reviews):
+- **RULE:** if a real version of something exists, use it. Never build it from cubes and cylinders (that's what makes 2005-video-game gray boxes).
+- Pull real models, materials and skies from free libraries: BlenderKit, Poly Haven, ambientCG, Fab/Megascans.
+- Every object at its real-world size in meters.
+- Build the whole scene with a Python script. Never click around.
+- Loop: script → render **one test frame** → look at it → fix. The tutorial's trench took 12 rebuilds; first tries had a floating shiny wall and sandbags that looked like mattresses.
+- **TIP (saves hours):** never render the whole film first. Render one test frame per shot, fix those, then render everything.
+
+**2. The character: a properly built model, then fix close-ups one by one:**
+- Humans are the hardest part: "Your eyes forgive a fake rock, they never forgive a fake face."
+- You can't build a believable human from simple shapes, and you can't save a bad model by adding detail.
+- Start from a properly built, rigged character model: Character Creator, Daz Genesis via Diffeomorphic, MPFB2, MetaHuman where the license allows, or a good Sketchfab/BlenderKit character.
+- Then fix one close-up at a time, each with a before/after render, before moving on:
+  - eyes, lids, brows and lashes
+  - sleeves (no balloon arms or black holes in fabric)
+  - gear sitting on top of clothes (knee pads, straps)
+  - hands actually gripping objects (fingers wrapped on the grip, a finger by the trigger)
+
+**3. Animation: real motion, not AI-invented motion (the key insight):**
+- Five AI text-to-motion tools failed over 90+ takes:
+  - **Tools:** NVIDIA Kimodo, GenMM, NVIDIA ARDY, Tencent HY-Motion, and Cascadeur's AI.
+  - **Failures:** a crouch became lying face-down forever, a squat that never got up, dancing, the rifle flying around, arms stretched "like a garden hose."
+- **Use real motion capture from Mixamo** (free library recorded from real people).
+- Claude retargets the clips onto the character and stitches them into one continuous take.
+- Then Claude fixes the contacts: hands on objects, props in place (a rifle stock in the shoulder), feet planted on the ground, head turns.
+- "AI is amazing at directing. It's still bad at inventing a human body from scratch. So let it direct real motion."
+
+**4. The critic: a second Claude that only says NO** (run as a separate agent; see `CRITIC_AGENT.md`):
+- It never fixes anything.
+- After every animation version, it checks **every frame**, not a sample:
+  - props through the body or head
+  - body through walls
+  - palm-to-grip distance
+  - foot sliding
+  - elbows bending the wrong way
+  - one-frame explosions or pops
+- It renders the worst frames and **looks at them**, because "a number that says fine can never be a picture that looks wrong."
+- It gives a PASS/FAIL verdict. In the tutorial, humans rejected 24 versions and the critic rejected 12 more before anyone saw them.
+
+**5. The look: make it feel shot on a real camera:**
+- 3D renders are too clean, too sharp and too still. Add what a real film crew has:
+  - a cinema lens and 24 fps
+  - focus that follows the subject
+  - haze in the air, film grain, motion blur on every fast move
+  - **camera shake recorded from real handheld cameras** (not a fake noise shake)
+- Effects (muzzle flash, explosions, fire) get the critic too. Early tries looked like a yellow blob of paint, a fireball cut off at the edges, and a dark rectangle in the smoke.
+- **Color grade with code:** the raw film starts milky with no contrast. The tutorial graded in After Effects by script. We grade with `scripts/fern_clip.sh` (color soak, vignette, fringe) or in Resolve.
+
+**6. Render and deliver:**
+- Eevee on Marcos's Mac GPU (about 1–3 s per frame) for most shots; Cycles for hero close-ups.
+- Cloud sessions have no GPU (Cycles about 36 s per frame at half size), so test frames only there.
+- MP4s plus a reel plus a side-by-side against the fern/Atrium frames. Log each result in section 8.
+
+**Where to run it:** best on Marcos's Mac, with Claude Code plus Blender there:
+- his BlenderKit and Mixamo logins
+- his GPU
+- the files stay local
+
+A cloud session can write and test the scripts (Blender is installable there), but it can't log into BlenderKit or Mixamo for him, so he downloads those files and uploads them.
+
+**Upsell to ignore:** the tutorial's "School by Luma" paid community sells its prompts and agents. We don't need it: the method is fully written here.
+
+### Living people: the faceless rule (from fern's own "Kids Who Hacked the CIA")
+
+fern uses faceless white mannequins for every living real person in that episode (the teenage hackers, Snowden, Brennan), and shows the real faces only in archival photos and news footage. Our show rule says the same: **no 3D face for a living person, a minor or a victim.** Faced characters are for:
+- long-dead historical figures
+- anonymous or composite figures ("a guard," "a raider")
+
+Living people get:
+- the faceless mannequin (STYLE 2), or
+- a figure seen from behind or in shadow, or
+- their real archival photo with a source line
 
 ## 5. Estimate first
 

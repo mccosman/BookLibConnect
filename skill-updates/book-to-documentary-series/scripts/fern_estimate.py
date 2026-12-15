@@ -28,6 +28,8 @@ STEPS = [
     ("Write image prompts (style block + scene line)",  "sonnet", 12000, 1500, 1, N),
     ("Asset hunt: models, HDRIs, props from registry",  "sonnet", 8000,  1200, 3, N),
     ("Write/adjust Blender scene script per shot",      "sonnet", 15000, 3000, 2, N),
+    ("Test frame per shot, look, fix (about 3 loops)",   "sonnet", 10000, 1500, 2, N * 3),
+    ("Critic agent: every-frame check + verdict",        "sonnet", 12000, 1000, 1, N * 2),
     ("Fix a broken render or rig (if needed)",          "opus",   20000, 3000, 5, max(1, N // 3)),
     ("Batch render + grade + name files + reel",        "haiku",  6000,  800,  1, N),
     ("Update approval log / registry",                  "haiku",  4000,  600,  1, 1),
@@ -50,6 +52,6 @@ print("-" * 95)
 print(f"Claude total with routing: ${tot_cost:.2f}   (all on Opus 5.5: ${all_opus:.2f}  -> routing saves {100*(1-tot_cost/all_opus):.0f}%)")
 print(f"Render time: ~{render_min:.0f} min at {a.render_spf} s/frame   |   Hands-on/assist time: ~{hands} min")
 print("Third-party credits: image-to-3D ~1 model per new character (Meshy/Tripo/Hunyuan3D), images on Figma AI or")
-print("VideoExpress (unlimited). Rigging + animation on Mixamo: free. HDRIs/props on Poly Haven / Quaternius / Kenney: free.")
+print("VideoExpress (unlimited). Motion: Mixamo real mocap (free); never AI text-to-motion for bodies. HDRIs/props on Poly Haven / Quaternius / Kenney: free.")
 print("SWITCH CUES: stay on Opus 5.5 for beats + debugging; say '/model sonnet' for prompts and scene scripts;")
 print("say '/model haiku' for rendering, renaming, grading, reels and logs. Back to Opus if a render breaks twice.")
